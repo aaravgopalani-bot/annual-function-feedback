@@ -1,115 +1,320 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="css/Style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review and feedaback system</title>
+    <title>Review and Feedback System</title>
+    <link rel="stylesheet" href="css/Style.css">
 </head>
 <body>
- <img class="school-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkM5sY4LW0p5vemj52JHkyZe9iLADmkr3dTv8LCciVeA&s=10" alt="">
-    <div class="welcome-text">
-        <h1>Review and Feedback System</h1>
-        <h2>Your Voice Matters!</h2>
-        <p>Share your experience with us and help us make future events even better.</p>
+    <div class="animated-background" aria-hidden="true"></div>
+
+    <div class="page-wrapper">
+        <header class="hero-header">
+            <div class="welcome-text">
+                <span class="badge">Annual Function Review</span>
+                <h1>Review and Feedback System</h1>
+                <h2>Your Voice Matters!</h2>
+                <p>Share your experience with us and help us make future events even better.</p>
+            </div>
+
+            <div class="logo-box">
+                <img
+                    class="school-logo"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkM5sY4LW0p5vemj52JHkyZe9iLADmkr3dTv8LCciVeA&s=10"
+                    alt="School Logo"
+                >
+            </div>
+        </header>
+
+        <form id="feedbackForm" novalidate>
+            <!-- 1. Parent and Student Details -->
+            <section class="card">
+                <h2 class="section-title">1. Parent &amp; Student Details</h2>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="parentName">Parent's Name *</label>
+                        <input type="text" id="parentName" name="parentName"
+                            placeholder="Enter parent's full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Student's Name *</label>
+                        <input type="text" id="studentName" name="studentName"
+                            placeholder="Enter student's full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Standard">Standard *</label>
+                        <select id="Standard" name="Standard" required>
+                            <option value="" disabled selected>Select Standard</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="Jr. KG">Jr. KG</option>
+                            <option value="Sr. KG">Sr. KG</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Division">Division *</label>
+                        <select id="Division" name="Division" required>
+                            <option value="" disabled selected>Select Division</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Quick Fun Pulse -->
+            <section class="card">
+                <h2 class="section-title">2. Quick Fun Pulse</h2>
+                <p class="section-subtitle">Tap your answers — quick, fun, and honest!</p>
+
+                <div class="fun-question">
+                    <h3>Q1. How did the Annual Function make you feel? *</h3>
+
+                    <div class="option-grid mood-grid" data-group="mood" data-mode="single">
+                        <button type="button" class="choice-card" data-value="Thrilled">
+                            <span class="emoji">🤩</span><span>Thrilled</span>
+                        </button>
+                        <button type="button" class="choice-card" data-value="Happy">
+                            <span class="emoji">😊</span><span>Happy</span>
+                        </button>
+                        <button type="button" class="choice-card" data-value="Neutral">
+                            <span class="emoji">🙂</span><span>It Was Okay</span>
+                        </button>
+                        <button type="button" class="choice-card" data-value="Tired">
+                            <span class="emoji">😅</span><span>A Bit Tired</span>
+                        </button>
+                        <button type="button" class="choice-card" data-value="Underwhelmed">
+                            <span class="emoji">😕</span><span>Could Be Better</span>
+                        </button>
+                    </div>
+                    <p class="field-error" id="moodError"></p>
+                </div>
+
+                <div class="fun-question">
+                    <h3>Q2. Which moments stole the show? *
+                        <small>(Select at least one)</small>
+                    </h3>
+
+                    <div class="chip-group" data-group="highlights" data-mode="multi">
+                        <button type="button" class="chip" data-value="Dance Performances">💃 Dance Performances</button>
+                        <button type="button" class="chip" data-value="Music & Choir">🎵 Music &amp; Choir</button>
+                        <button type="button" class="chip" data-value="Student Anchoring">🎤 Student Anchoring</button>
+                        <button type="button" class="chip" data-value="Costumes & Makeup">🎭 Costumes &amp; Makeup</button>
+                        <button type="button" class="chip" data-value="Stage & Lighting">✨ Stage &amp; Lighting</button>
+                        <button type="button" class="chip" data-value="Discipline & Coordination">👏 Discipline &amp; Coordination</button>
+                    </div>
+                    <p class="field-error" id="highlightsError"></p>
+                </div>
+
+                <div class="fun-question">
+                    <h3>Q3. Describe the Annual Function in ONE Word *</h3>
+
+                    <div class="one-word-columns">
+                        <div class="word-column">
+                            <span class="col-label positive-label">Positive Vibes</span>
+                            <div class="chip-group" data-group="oneWord" data-mode="single">
+                                <button type="button" class="chip positive-chip" data-value="Magical">✨ Magical</button>
+                                <button type="button" class="chip positive-chip" data-value="Energetic">⚡ Energetic</button>
+                                <button type="button" class="chip positive-chip" data-value="Memorable">💛 Memorable</button>
+                                <button type="button" class="chip positive-chip" data-value="Well-Organized">👌 Well-Organized</button>
+                                <button type="button" class="chip positive-chip" data-value="Inspiring">🌟 Inspiring</button>
+                            </div>
+                        </div>
+
+                        <div class="word-column">
+                            <span class="col-label negative-label">Needs Attention</span>
+                            <div class="chip-group" data-group="oneWord" data-mode="single">
+                                <button type="button" class="chip negative-chip" data-value="Lengthy">⏳ Lengthy</button>
+                                <button type="button" class="chip negative-chip" data-value="Crowded">👥 Crowded</button>
+                                <button type="button" class="chip negative-chip" data-value="Too Loud">🔊 Too Loud</button>
+                                <button type="button" class="chip negative-chip" data-value="Disorganized">🌀 Disorganized</button>
+                                <button type="button" class="chip negative-chip" data-value="Tiring">😮‍💨 Tiring</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="field-error" id="oneWordError"></p>
+                </div>
+            </section>
+
+            <!-- 3. Ratings -->
+            <section class="card">
+                <h2 class="section-title">3. Rate Your Experience</h2>
+                <p class="section-subtitle">Please rate all four categories. *</p>
+
+                <div class="guidelines-box">
+                    <span><strong>1★</strong> Not Good</span>
+                    <span><strong>2★</strong> Needs Improvement</span>
+                    <span><strong>3★</strong> Average</span>
+                    <span><strong>4★</strong> Good</span>
+                    <span><strong>5★</strong> Excellent</span>
+                </div>
+
+                <div class="ratings-list">
+                    <div class="rating-row" data-category="performance">
+                        <div class="rating-info">
+                            <h3>1. Students' Performance *</h3>
+                            <span class="rating-text">Tap a star to rate</span>
+                        </div>
+                        <div class="stars" data-rating="0" role="group" aria-label="Students' Performance rating">
+                            <span data-value="1" role="button" tabindex="0">☆</span>
+                            <span data-value="2" role="button" tabindex="0">☆</span>
+                            <span data-value="3" role="button" tabindex="0">☆</span>
+                            <span data-value="4" role="button" tabindex="0">☆</span>
+                            <span data-value="5" role="button" tabindex="0">☆</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-row" data-category="soundLighting">
+                        <div class="rating-info">
+                            <h3>2. Sound and Lighting *</h3>
+                            <span class="rating-text">Tap a star to rate</span>
+                        </div>
+                        <div class="stars" data-rating="0" role="group" aria-label="Sound and Lighting rating">
+                            <span data-value="1" role="button" tabindex="0">☆</span>
+                            <span data-value="2" role="button" tabindex="0">☆</span>
+                            <span data-value="3" role="button" tabindex="0">☆</span>
+                            <span data-value="4" role="button" tabindex="0">☆</span>
+                            <span data-value="5" role="button" tabindex="0">☆</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-row" data-category="sitting">
+                        <div class="rating-info">
+                            <h3>3. Sitting Arrangement *</h3>
+                            <span class="rating-text">Tap a star to rate</span>
+                        </div>
+                        <div class="stars" data-rating="0" role="group" aria-label="Sitting Arrangement rating">
+                            <span data-value="1" role="button" tabindex="0">☆</span>
+                            <span data-value="2" role="button" tabindex="0">☆</span>
+                            <span data-value="3" role="button" tabindex="0">☆</span>
+                            <span data-value="4" role="button" tabindex="0">☆</span>
+                            <span data-value="5" role="button" tabindex="0">☆</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-row" data-category="decoration">
+                        <div class="rating-info">
+                            <h3>4. Decoration *</h3>
+                            <span class="rating-text">Tap a star to rate</span>
+                        </div>
+                        <div class="stars" data-rating="0" role="group" aria-label="Decoration rating">
+                            <span data-value="1" role="button" tabindex="0">☆</span>
+                            <span data-value="2" role="button" tabindex="0">☆</span>
+                            <span data-value="3" role="button" tabindex="0">☆</span>
+                            <span data-value="4" role="button" tabindex="0">☆</span>
+                            <span data-value="5" role="button" tabindex="0">☆</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="field-error" id="ratingsError"></p>
+            </section>
+
+            <!-- 4. Reviews and Suggestions -->
+            <section class="card">
+                <h2 class="section-title">4. Reviews and Suggestions</h2>
+
+                <div class="form-group">
+                    <label for="liked">What did you like most about the annual function? *</label>
+                    <textarea id="liked" name="liked" rows="3"
+                        placeholder="Write your answer here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="improvement">What can we improve? *</label>
+                    <textarea id="improvement" name="improvement" rows="3"
+                        placeholder="Share your suggestions..." required></textarea>
+                </div>
+
+                <p class="required-note">* All fields are compulsory.</p>
+
+                <div class="action-buttons">
+                    <button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+                    <button type="reset" class="reset-btn">Reset</button>
+                </div>
+            </section>
+        </form>
     </div>
-        <form action="thankyou.html" method="GET">
-    <div class="personal-details" style="text-align: center;">
-           <div class="personal-details" style="text-align: center;">
 
-    <label for="parentName">Parent's Name:</label><br>
-    <input type="text" id="parentName" name="parentName"
-    placeholder="Enter parent's full name" required><br>
-    <label for="studentName">Student's Name:</label><br>
-    <input type="text" id="studentName" name="studentName"
-    placeholder="Enter student's full name" required><br>
-    <label for="Standard">Standard:</label><br>
-    
-<select id="Standard" name="Standard" required>
-    <option value="" disabled selected>Select Standard</option>
-    <option value="Nursery">Nursery</option>
-    <option value="Jr. KG">Jr. KG</option>
-    <option value="Sr. KG">Sr. KG</option>
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-    <option value="5">5</option>
-    <option value="6">6</option>
-    <option value="7">7</option>
-    <option value="8">8</option>
-    <option value="9">9</option>
-    <option value="10">10</option>
-    <option value="11">11</option>
-    <option value="12">12</option>
-</select><br>
-    <label for="Division">Division:</label><br>
-<select id="Division" name="Division" required>
-    <option value="" disabled selected>Select Division</option>
-</select><br>
-</div>
-       </div>
-    <div class="ratings" style="text-align: center;">
+    <!-- Personalised Thank You Modal -->
+    <div class="modal-overlay hidden" id="thankYouModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
 
-<h3>Star Rating Guidelines</h3>
-<p>
-    1 Star - Not Good<br>
-    2 Stars - Needs Improvement<br>
-    3 Stars - Average<br>
-    4 Stars - Good<br>
-    5 Stars - Excellent
-</p>
+            <div class="success-animation">
+                <span>✓</span>
+            </div>
 
-    <h2>Rate Your Experience</h2>
+            <div class="modal-emoji">🎉</div>
 
-    <h3>1. Students' Performance</h3>
-    <div class="stars">
-        <span data-value="1">☆</span>
-        <span data-value="2">☆</span>
-        <span data-value="3">☆</span>
-        <span data-value="4">☆</span>
-        <span data-value="5">☆</span>
+            <h2>Thank You!</h2>
+
+            <h3 class="personal-thanks">
+                Thank you, <span id="summaryParent">Parent</span>!
+            </h3>
+
+            <p class="thank-you-message">
+                Your feedback means a lot to us. Your valuable suggestions
+                will help us make future events even better.
+            </p>
+
+            <div class="summary-box">
+                <h3 class="summary-heading">YOUR OVERALL RATING</h3>
+
+                <div class="average-rating">
+                    <span id="summaryRating">0.0 / 5</span>
+                    <span class="rating-star">★</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <h3 class="summary-heading individual-heading">YOUR INDIVIDUAL RATINGS</h3>
+
+                <div class="rating-summary-row">
+                    <span>Students' Performance</span>
+                    <strong id="summaryPerformance">0/5 ⭐</strong>
+                </div>
+
+                <div class="rating-summary-row">
+                    <span>Sound &amp; Lighting</span>
+                    <strong id="summarySound">0/5 ⭐</strong>
+                </div>
+
+                <div class="rating-summary-row">
+                    <span>Sitting Arrangement</span>
+                    <strong id="summarySitting">0/5 ⭐</strong>
+                </div>
+
+                <div class="rating-summary-row">
+                    <span>Decoration</span>
+                    <strong id="summaryDecoration">0/5 ⭐</strong>
+                </div>
+            </div>
+
+            <div class="final-thank-you">
+                <h3>Your Voice Matters!</h3>
+                <p>Together, we make every celebration memorable.</p>
+            </div>
+
+            <div class="success-message">
+                <span>✓</span> Feedback submitted successfully
+            </div>
+
+        </div>
     </div>
 
-    <h3>2. Sound and Lighting</h3>
-    <div class="stars">
-        <span data-value="1">☆</span>
-        <span data-value="2">☆</span>
-        <span data-value="3">☆</span>
-        <span data-value="4">☆</span>
-        <span data-value="5">☆</span>
-    </div>
-
-    <h3>3. Sitting Arrangement</h3>
-    <div class="stars">
-        <span data-value="1">☆</span>
-        <span data-value="2">☆</span>
-        <span data-value="3">☆</span>
-        <span data-value="4">☆</span>
-        <span data-value="5">☆</span>
-    </div>
-
-    <h3>4. Decoration</h3>
-    <div class="stars">
-        <span data-value="1">☆</span>
-        <span data-value="2">☆</span>
-        <span data-value="3">☆</span>
-        <span data-value="4">☆</span>
-        <span data-value="5">☆</span><br>
-    </div>
-    </div>
-    <div class="reviews" style="text-align: center;">
-    <h2>Reviews and Suggestions</h2>
-
-    <label for="liked">What did you like most about the annual function?</label>
-    <textarea id="liked" name="liked"
-    placeholder="Write your answer here..."></textarea><br>
-    <label for="improvement">What can we improve?</label>
-    <textarea id="improvement" name="improvement"
-    placeholder="Share your suggestions..."></textarea><br>
-    <button type="submit" class="submit-btn">Submit Feedback</button>
-    <button type="reset" class="reset-btn">Reset</button>   
-</form>
-</div>
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
